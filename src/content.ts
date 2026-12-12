@@ -4,7 +4,7 @@ export const practice = {
   fullCredential: 'Clinical Social Work/Therapist, MA, LCSW',
   title: 'Licensed Clinical Social Worker',
   pronouns: 'she, her',
-  business: 'Genevieve May Therapy, LLC',
+  business: 'Under the Rose Therapy',
   tagline: 'Online therapy for Florida residents',
   phone: '727.472.8637',
   phoneHref: 'tel:7274728637',
