@@ -3,10 +3,14 @@ import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { gsap, useGSAP, prefersReducedMotion, isFinePointer, PLAY_ONCE } from '../lib/gsap'
 import { useReveal } from '../lib/useReveal'
 import { esa, fees, legal, paymentMethods, practice, quotes } from '../content'
-import { DogIcon, iconMap, SparkleIcon } from '../components/Icons'
+import { iconMap, SparkleIcon } from '../components/Icons'
 import './Fees.css'
 
-function TarotCard({ fee }: { fee: (typeof fees)[number] }) {
+type Fee = { numeral: string; name: string; note: string; price: string; icon: keyof typeof iconMap }
+
+const esaFee: Fee = { numeral: 'IV', name: esa.short, note: esa.eligibility, price: esa.price, icon: 'dog' }
+
+function TarotCard({ fee, open, onToggle }: { fee: Fee; open?: boolean; onToggle?: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const mx = useMotionValue(0.5)
   const my = useMotionValue(0.5)
@@ -32,7 +36,7 @@ function TarotCard({ fee }: { fee: (typeof fees)[number] }) {
     <div className="tarot-slot">
       <motion.div
         ref={ref}
-        className="tarot"
+        className={`tarot${onToggle ? ' has-more' : ''}${open ? ' is-open' : ''}`}
         style={{ rotateX: rx, rotateY: ry }}
         onPointerMove={onMove}
         onPointerLeave={reset}
@@ -48,58 +52,50 @@ function TarotCard({ fee }: { fee: (typeof fees)[number] }) {
           <p className="tarot-note">{fee.note}</p>
         </div>
         <p className="tarot-price">{fee.price}</p>
+        {onToggle && (
+          <>
+            <span className="tarot-more" aria-hidden="true">
+              {open ? 'Hide details' : 'View details'} <i />
+            </span>
+            <button
+              type="button"
+              className="tarot-toggle"
+              aria-expanded={open}
+              aria-controls="esa-details"
+              aria-label={`${esa.title}, ${esa.price}. ${open ? 'Hide' : 'Show'} details`}
+              onClick={onToggle}
+            />
+          </>
+        )}
         <motion.div className="tarot-glare" style={{ background: glare }} aria-hidden="true" />
       </motion.div>
     </div>
   )
 }
 
-function EsaPortrait() {
-  const [open, setOpen] = useState(false)
-
+function EsaDetails({ open }: { open: boolean }) {
   return (
-    <div className={`esa${open ? ' is-open' : ''}`} data-fade>
-      <button
-        type="button"
-        className="esa-toggle"
-        aria-expanded={open}
-        aria-controls="esa-details"
-        aria-label={`${esa.title}, ${esa.price}. ${open ? 'Hide' : 'Show'} details`}
-        onClick={() => setOpen((o) => !o)}
-      />
-      <div className="esa-inner">
-        <div className="esa-face esa-front" aria-hidden="true">
-          <span className="esa-corner esa-corner-tl" />
-          <span className="esa-corner esa-corner-tr" />
-          <span className="esa-corner esa-corner-bl" />
-          <span className="esa-corner esa-corner-br" />
-          <div className="esa-mat" data-draw>
-            <DogIcon size={96} />
+    <div id="esa-details" className={`esa-details${open ? ' is-open' : ''}`} inert={!open}>
+      <div className="esa-details-clip">
+        <div className="esa-details-inner">
+          <div className="esa-details-intro">
+            <h3 className="esa-title">{esa.title}</h3>
+            <p className="esa-meta">
+              {esa.eligibility} · {esa.sessions}
+            </p>
+            <p className="esa-renewal">{esa.renewal}</p>
           </div>
-          <div className="esa-plaque">
-            <span className="esa-plaque-name">{esa.short}</span>
-            <span className="esa-plaque-price">{esa.price}</span>
+          <div className="esa-details-list">
+            <p className="esa-label">{esa.includesLabel}</p>
+            <ul className="esa-list">
+              {esa.includes.map((item) => (
+                <li key={item}>
+                  <SparkleIcon size={8} />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <span className="esa-hint">
-            <span className="esa-hint-hover">Hover for details</span>
-            <span className="esa-hint-tap">Tap for details</span>
-          </span>
-        </div>
-        <div id="esa-details" className="esa-face esa-back">
-          <h3 className="esa-title">{esa.title}</h3>
-          <p className="esa-meta">
-            {esa.eligibility} · {esa.sessions}
-          </p>
-          <p className="esa-label">{esa.includesLabel}</p>
-          <ul className="esa-list">
-            {esa.includes.map((item) => (
-              <li key={item}>
-                <SparkleIcon size={8} />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <p className="esa-renewal">{esa.renewal}</p>
         </div>
       </div>
     </div>
@@ -108,6 +104,7 @@ function EsaPortrait() {
 
 export default function Fees() {
   const root = useRef<HTMLElement>(null)
+  const [esaOpen, setEsaOpen] = useState(false)
   useReveal(root)
 
   useGSAP(
@@ -118,9 +115,9 @@ export default function Fees() {
       const mm = gsap.matchMedia()
       mm.add('(min-width: 900px)', () => {
         gsap.from(slots, {
-          x: (i) => (1 - i) * 320,
+          x: (i) => (1.5 - i) * 260,
           y: 120,
-          rotate: (i) => (i - 1) * -14,
+          rotate: (i) => (i - 1.5) * -11,
           autoAlpha: 0,
           duration: 1.5,
           stagger: 0.12,
@@ -163,9 +160,10 @@ export default function Fees() {
           {fees.map((f) => (
             <TarotCard key={f.numeral} fee={f} />
           ))}
+          <TarotCard fee={esaFee} open={esaOpen} onToggle={() => setEsaOpen((o) => !o)} />
         </div>
 
-        <EsaPortrait />
+        <EsaDetails open={esaOpen} />
 
         <div className="fees-notes">
           <div className="fees-note" data-fade>

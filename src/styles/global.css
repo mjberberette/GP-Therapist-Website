@@ -68,6 +68,24 @@ body.is-loading {
   overflow: hidden;
 }
 
+body.spwidget--scroll-locked {
+  position: static !important;
+}
+.spwidget--overlay {
+  background: radial-gradient(70% 55% at 50% 45%, rgba(110, 20, 36, 0.55), transparent 70%), rgba(10, 7, 8, 0.82) !important;
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+.has-cursor .spwidget--overlay,
+.has-cursor .spwidget--scroller {
+  cursor: auto !important;
+}
+iframe.widget-iframe {
+  color-scheme: light;
+  filter: hue-rotate(202deg) sepia(0.14) drop-shadow(0 0 1px rgba(229, 87, 111, 0.6)) drop-shadow(0 30px 70px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 60px rgba(194, 45, 71, 0.28));
+}
+
 img,
 svg {
   display: block;

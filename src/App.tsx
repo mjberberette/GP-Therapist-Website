@@ -6,6 +6,7 @@ import { useLiveIcons } from './lib/useLiveIcons'
 import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
+import RoseLine from './components/RoseLine'
 import MobileDock from './components/MobileDock'
 import HeroStory from './sections/HeroStory'
 import Marquee from './sections/Marquee'
@@ -20,7 +21,6 @@ import Credentials from './sections/Credentials'
 import Location from './sections/Location'
 import Contact from './sections/Contact'
 import ConsultCta from './sections/ConsultCta'
-import ContactForm from './sections/ContactForm'
 import Footer from './sections/Footer'
 
 function Site() {
@@ -44,6 +44,19 @@ function Site() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
   }, [])
 
+  useEffect(() => {
+    if (!lenis || !ready) return
+    const html = document.documentElement
+    const observer = new MutationObserver(() => {
+      if (html.classList.contains('spwidget--no-scroll')) {
+        document.querySelector('.spwidget--scroller')?.setAttribute('data-lenis-prevent', '')
+        lenis.stop()
+      } else lenis.start()
+    })
+    observer.observe(html, { attributeFilter: ['class'] })
+    return () => observer.disconnect()
+  }, [lenis, ready])
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -63,11 +76,11 @@ function Site() {
         <Approaches />
         <ConsultCta />
         <Fees />
+        <RoseLine />
         <Insurance />
         <Credentials />
         <Location />
         <Contact />
-        <ContactForm />
       </main>
       <Footer />
       <MobileDock />

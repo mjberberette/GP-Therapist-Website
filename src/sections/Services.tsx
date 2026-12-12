@@ -1,8 +1,10 @@
 import { useRef } from 'react'
 import { useReveal } from '../lib/useReveal'
 import { services } from '../content'
-import { SparkleIcon } from '../components/Icons'
+import { iconMap } from '../components/Icons'
 import './Services.css'
+
+const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI']
 
 export default function Services() {
   const root = useRef<HTMLElement>(null)
@@ -22,15 +24,25 @@ export default function Services() {
           </h2>
         </header>
 
-        <ol className="services-list" data-stagger="0.035">
-          {services.list.map((item, i) => (
-            <li key={item} className="service">
-              <span className="service-num">{String(i + 1).padStart(2, '0')}</span>
-              <span className="service-name">{item}</span>
-              <SparkleIcon size={14} className="service-mark" />
-            </li>
-          ))}
-        </ol>
+        <ul className="services-groups" data-stagger="0.08">
+          {services.groups.map((group, i) => {
+            const Icon = iconMap[group.icon]
+            return (
+              <li key={group.title} className="sgroup">
+                <div className="sgroup-top">
+                  <span className="sgroup-num">{numerals[i]}</span>
+                  <Icon size={34} className="sgroup-icon" />
+                </div>
+                <h3 className="sgroup-title">{group.title}</h3>
+                <ul className="sgroup-items">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

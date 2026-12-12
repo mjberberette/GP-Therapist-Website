@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { nav, practice } from '../content'
 import { useLenis, useScrollTo } from '../lib/smooth'
-import { MoonPhases, PhoneIcon, PortalIcon } from './Icons'
+import ContactButton from './ContactButton'
+import { ArrowIcon, MoonPhases, PhoneIcon } from './Icons'
 import './Nav.css'
 
 const ease = [0.76, 0, 0.24, 1] as const
@@ -52,11 +53,17 @@ export default function Nav({ ready }: { ready: boolean }) {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="nav-inner">
-          <a href="#home" className="nav-brand" onClick={go('#home')} aria-label={`${practice.name}, ${practice.credential} — home`}>
-            <span className="nav-mono" aria-hidden="true">G</span>
+          <a href="#home" className="nav-brand" onClick={go('#home')} aria-label="Under the Rose Therapy — home">
+            <img
+              src={`${import.meta.env.BASE_URL}images/logomark.svg`}
+              alt=""
+              width="38"
+              height="49"
+              className="nav-logo"
+            />
             <span className="nav-brand-text">
-              <span className="nav-name">{practice.name}</span>
-              <span className="nav-cred">{practice.credential}</span>
+              <span className="nav-name">Under the Rose</span>
+              <span className="nav-sub">Therapy</span>
             </span>
           </a>
 
@@ -73,9 +80,9 @@ export default function Nav({ ready }: { ready: boolean }) {
               <PhoneIcon size={15} />
               <span>{practice.phone}</span>
             </a>
-            <a href={practice.portal} className="btn btn-ghost nav-portal" target="_blank" rel="noopener">
-              <span className="btn-label">Client Portal</span>
-            </a>
+            <ContactButton className="btn btn-primary nav-cta">
+              <span className="btn-label">Contact me</span>
+            </ContactButton>
             <button
               className="nav-toggle"
               aria-expanded={open}
@@ -95,6 +102,7 @@ export default function Nav({ ready }: { ready: boolean }) {
           <motion.div
             id="mobile-menu"
             className="menu"
+            data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -117,7 +125,8 @@ export default function Nav({ ready }: { ready: boolean }) {
                     transition={{ duration: 0.8, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <span className="menu-index">0{i + 1}</span>
-                    {item.label}
+                    <span className="menu-label">{item.label}</span>
+                    <ArrowIcon size={18} className="menu-arrow" />
                   </motion.a>
                 </div>
               ))}
@@ -129,16 +138,20 @@ export default function Nav({ ready }: { ready: boolean }) {
               exit={{ opacity: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
             >
-              <a href={practice.phoneHref} className="btn btn-primary">
-                <PhoneIcon size={16} />
-                <span className="btn-label">{practice.phone}</span>
-              </a>
-              <a href={practice.portal} className="btn btn-ghost" target="_blank" rel="noopener">
-                <PortalIcon size={16} />
-                <span className="btn-label">Client Portal</span>
-              </a>
-              <p className="menu-tag">{practice.tagline}</p>
-              <MoonPhases />
+              <div className="menu-cta">
+                <ContactButton onClick={() => setOpen(false)}>
+                  <span className="btn-label">Contact me</span>
+                  <ArrowIcon size={14} />
+                </ContactButton>
+                <a href={practice.phoneHref} className="btn btn-ghost">
+                  <PhoneIcon size={16} />
+                  <span className="btn-label">{practice.phone}</span>
+                </a>
+              </div>
+              <div className="menu-meta">
+                <p className="menu-tag">{practice.tagline}</p>
+                <MoonPhases />
+              </div>
             </motion.div>
           </motion.div>
         )}

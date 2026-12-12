@@ -6,8 +6,6 @@ import Arch from '../components/Arch'
 import { CobwebCorner, iconMap, SparkleIcon } from '../components/Icons'
 import './About.css'
 
-const stacked = () => window.matchMedia('(max-width: 560px)').matches
-
 export default function About() {
   const root = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
@@ -84,37 +82,33 @@ export default function About() {
 
             <div className="about-specialties" data-fade>
               <p className="kicker">
-                <SparkleIcon size={10} /> Top Specialties
+                <SparkleIcon size={10} /> My Specialties
               </p>
-              <ul className="about-spec-list">
+              <ul className="spec-list">
                 {topSpecialties.map((s, i) => {
                   const Icon = iconMap[s.icon]
                   const isActive = i === active
                   return (
-                    <li key={s.title} className={`about-spec${isActive ? ' is-active' : ''}`} data-draw>
+                    <li key={s.title} className={`spec${isActive ? ' is-active' : ''}`} data-draw>
                       <button
                         type="button"
-                        className="about-spec-btn"
+                        className="spec-btn"
                         aria-expanded={isActive}
-                        onClick={() => setActive((a) => (a === i && stacked() ? -1 : i))}
-                        onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
-                        onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActive(i)}
+                        aria-controls={`spec-panel-${i}`}
+                        onClick={() => setActive((a) => (a === i ? -1 : i))}
                       >
-                        <Icon size={40} />
-                        <span>{s.title}</span>
+                        <span className="spec-num">0{i + 1}</span>
+                        <Icon size={36} />
+                        <span className="spec-title">{s.title}</span>
+                        <span className="spec-toggle" aria-hidden="true" />
                       </button>
-                      <p className="about-spec-inline">{s.desc}</p>
+                      <div id={`spec-panel-${i}`} className="spec-panel" inert={!isActive}>
+                        <p>{s.desc}</p>
+                      </div>
                     </li>
                   )
                 })}
               </ul>
-              <div className="about-spec-panel">
-                {topSpecialties.map((s, i) => (
-                  <p key={s.title} className={`about-spec-desc${i === active ? ' is-active' : ''}`}>
-                    {s.desc}
-                  </p>
-                ))}
-              </div>
             </div>
           </div>
         </div>

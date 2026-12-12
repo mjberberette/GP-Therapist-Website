@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { practice } from '../content'
-import { PhoneIcon, PortalIcon } from './Icons'
+import ContactButton from './ContactButton'
+import { ArrowIcon, PhoneIcon } from './Icons'
 import './MobileDock.css'
 
 export default function MobileDock() {
@@ -29,13 +30,13 @@ export default function MobileDock() {
           exit={{ y: 120, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 260, damping: 28 }}
         >
-          <a href={practice.phoneHref} className="dock-call">
+          <ContactButton className="dock-contact">
+            <span>Contact me</span>
+            <ArrowIcon size={13} />
+          </ContactButton>
+          <a href={practice.phoneHref} className="dock-call" aria-label={`Call ${practice.phone}`}>
             <PhoneIcon size={17} />
-            <span>{practice.phone}</span>
-          </a>
-          <a href={practice.portal} className="dock-portal" target="_blank" rel="noopener" aria-label="Client Portal">
-            <PortalIcon size={17} />
-            <span>Portal</span>
+            <span>Call</span>
           </a>
         </motion.div>
       )}

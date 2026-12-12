@@ -4,8 +4,9 @@ import { services } from '../content'
 import { SparkleIcon } from '../components/Icons'
 import './Marquee.css'
 
-const half = Math.ceil(services.list.length / 2)
-const rows = [services.list.slice(0, half), services.list.slice(half)]
+const list = services.groups.flatMap((g) => [...g.items])
+const half = Math.ceil(list.length / 2)
+const rows = [list.slice(0, half), list.slice(half)]
 
 export default function Marquee() {
   const root = useRef<HTMLDivElement>(null)

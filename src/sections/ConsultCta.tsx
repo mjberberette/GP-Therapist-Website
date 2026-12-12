@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useReveal } from '../lib/useReveal'
-import { useScrollTo } from '../lib/smooth'
 import { badges, consultation, practice } from '../content'
+import ContactButton from '../components/ContactButton'
 import Magnetic from '../components/Magnetic'
 import { ArrowIcon, DoorIcon, PhoneIcon } from '../components/Icons'
 import './ConsultCta.css'
@@ -10,7 +10,6 @@ const accepting = badges.find((b) => b.icon === 'door')
 
 export default function ConsultCta() {
   const root = useRef<HTMLElement>(null)
-  const scrollTo = useScrollTo()
   useReveal(root)
 
   return (
@@ -32,17 +31,10 @@ export default function ConsultCta() {
           </div>
           <div className="consult-actions">
             <Magnetic>
-              <a
-                href="#contact-form"
-                className="btn btn-primary"
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollTo('#contact-form')
-                }}
-              >
+              <ContactButton>
                 <span className="btn-label">Contact me</span>
                 <ArrowIcon size={14} />
-              </a>
+              </ContactButton>
             </Magnetic>
             <a href={practice.phoneHref} className="btn btn-ghost" data-cursor="Call">
               <PhoneIcon size={16} />

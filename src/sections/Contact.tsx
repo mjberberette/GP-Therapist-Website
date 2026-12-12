@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { gsap, SplitText, useGSAP, prefersReducedMotion, PLAY_ONCE } from '../lib/gsap'
 import { useReveal } from '../lib/useReveal'
 import { about, practice } from '../content'
+import ContactButton from '../components/ContactButton'
 import Magnetic from '../components/Magnetic'
 import Petals from '../components/Petals'
 import { ArrowIcon, PhoneIcon, SparkleIcon } from '../components/Icons'
@@ -55,22 +56,31 @@ export default function Contact() {
           {punch}
         </h2>
 
+        <p className="contact-consult" data-fade>
+          <SparkleIcon size={10} /> Free 15 minute consultation <SparkleIcon size={10} />
+        </p>
+
         <div className="contact-actions" data-fade>
-          <Magnetic strength={0.4}>
-            <a href={practice.phoneHref} className="contact-orb" data-cursor="Call">
-              <PhoneIcon size={26} />
-              <span>{practice.phone}</span>
+          <Magnetic strength={0.25}>
+            <a href={practice.phoneHref} className="contact-call" data-cursor="Call">
+              <span className="contact-call-icon">
+                <PhoneIcon size={18} />
+              </span>
+              <span className="contact-call-text">
+                <span className="contact-call-label">Call me</span>
+                <span className="contact-call-num">{practice.phone}</span>
+              </span>
             </a>
           </Magnetic>
-          <div className="contact-side">
-            <p className="contact-consult">
-              <SparkleIcon size={10} /> Free 15 minute consultation
-            </p>
-            <a href={practice.portal} className="btn btn-ghost" target="_blank" rel="noopener">
-              <span className="btn-label">Client Portal</span>
+          <span className="contact-or" aria-hidden="true">
+            or
+          </span>
+          <Magnetic strength={0.25}>
+            <ContactButton className="btn btn-primary contact-message">
+              <span className="btn-label">Send a message</span>
               <ArrowIcon size={14} />
-            </a>
-          </div>
+            </ContactButton>
+          </Magnetic>
         </div>
       </div>
     </section>

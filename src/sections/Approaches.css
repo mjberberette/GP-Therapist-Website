@@ -229,6 +229,7 @@
   }
   .approaches-swipe {
     display: inline-flex;
+    white-space: nowrap;
   }
   .approaches-progress {
     width: 120px;
@@ -238,5 +239,19 @@
 @media (prefers-reduced-motion: reduce) {
   .approaches-swipe-label::after {
     animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .approaches-head {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .approaches-head .kicker {
+    letter-spacing: 0.2em;
+  }
+  .approaches-meta {
+    justify-items: start;
+    margin-bottom: 0;
   }
 }

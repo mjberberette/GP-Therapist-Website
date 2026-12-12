@@ -8,10 +8,17 @@ export const practice = {
   tagline: 'Online therapy for Florida residents',
   phone: '727.472.8637',
   phoneHref: 'tel:7274728637',
-  portal: 'https://genevieve-may.clientsecure.me/sign-in',
   privacyNotice: '/notice-of-privacy-practices.pdf',
   noSurprises: 'https://www.cms.gov/nosurprises',
   city: 'Saint Petersburg, FL 33709',
+}
+
+export const simplePractice = {
+  script: 'https://widget-cdn.simplepractice.com/assets/integration-1.0.js',
+  href: 'https://genevieve-may.clientsecure.me',
+  scopeId: 'fb2f974a-8b20-48b7-9f7a-9edc28092f6d',
+  scopeUri: 'genevieve-may',
+  applicationId: '7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b',
 }
 
 export const hero = {
@@ -103,34 +110,39 @@ export const quotes = {
 
 export const services = {
   heading: 'Helping people navigate:',
-  list: [
-    'Trauma',
-    'C-PTSD',
-    'PTSD',
-    'Obsessive-Compulsive Disorder (OCD)',
-    'Anxiety',
-    'Depression',
-    'Grief',
-    '2SLGBTQIA+',
-    'Gender Identity',
-    'Kink/Diverse Sexualities',
-    'Divorce',
-    'Abortion & Miscarriages',
-    'Life Transitions',
-    'Spiritual Trauma',
-    'Military/Veteran’s Issues',
-    'Burnout',
-    'Chronic Illness',
-    'Abandonment',
-    'Autism Spectrum Disorder',
-    'ADD/ADHD',
-    'Asexuality',
-    'Compassion Fatigue',
-    'Dissociation',
-    'Open Relationships/Polyamory',
-    'Testing and Evaluation',
+  groups: [
+    {
+      title: 'Trauma & PTSD',
+      icon: 'candle',
+      items: ['Trauma', 'PTSD', 'C-PTSD', 'Spiritual Trauma', 'Abandonment', 'Dissociation'],
+    },
+    {
+      title: 'Anxiety, OCD & Mood',
+      icon: 'moon',
+      items: ['Anxiety', 'Obsessive-Compulsive Disorder (OCD)', 'Depression', 'Grief'],
+    },
+    {
+      title: 'Neurodivergence',
+      icon: 'infinity',
+      items: ['ADD/ADHD', 'Autism Spectrum Disorder', 'Testing and Evaluation'],
+    },
+    {
+      title: 'Identity & Sexuality',
+      icon: 'heart',
+      items: ['2SLGBTQIA+', 'Gender Identity', 'Asexuality', 'Kink/Diverse Sexualities', 'Open Relationships/Polyamory'],
+    },
+    {
+      title: 'Life Transitions',
+      icon: 'door',
+      items: ['Life Transitions', 'Divorce', 'Abortion & Miscarriages', 'Chronic Illness'],
+    },
+    {
+      title: 'Service & Burnout',
+      icon: 'key',
+      items: ['Military/Veteran’s Issues', 'Burnout', 'Compassion Fatigue'],
+    },
   ],
-}
+} as const
 
 export const approaches = [
   {
@@ -252,16 +264,4 @@ export const nav = [
   { label: 'Services', href: '#services' },
   { label: 'Fees', href: '#fees' },
   { label: 'Location', href: '#locations' },
-  { label: 'Contact', href: '#contact-form' },
 ]
-
-export const contactForm = {
-  kicker: 'Contact',
-  heading: ['Reach', 'out'],
-  sub: consultation,
-  topics: ['Counseling session', 'Accelerated Resolution Therapy (ART)', 'HRT or surgery letter', 'ESA evaluation', 'Not sure yet'],
-  methods: ['Email', 'Phone call', 'Text'],
-  privacy:
-    'Please keep this message brief and avoid sharing detailed health information here. We can talk through the details during your consultation.',
-  success: 'Thank you for reaching out. I’ll get back to you soon.',
-}

@@ -31,15 +31,15 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-  .dock-call {
+  .dock-contact {
     flex: 1;
     background: var(--crimson);
   }
-  .dock-call:active {
+  .dock-contact:active {
     background: var(--blood);
   }
-  .dock-portal {
-    padding: 0 1.1rem;
+  .dock-call {
+    padding: 0 1.25rem;
     border: 1px solid var(--line-strong);
   }
 }

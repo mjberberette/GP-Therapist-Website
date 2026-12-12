@@ -40,12 +40,9 @@
   stroke: var(--crimson-lit);
 }
 
-.preloader-g {
-  font-family: var(--gothic);
-  font-size: clamp(4rem, 14vw, 6rem);
-  line-height: 1;
-  color: var(--bone);
-  transform: translateY(4%);
+.preloader-logo {
+  width: auto;
+  height: 54%;
 }
 
 .preloader-name {
@@ -90,6 +87,18 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--bone-dim);
-  max-width: 14ch;
+  white-space: nowrap;
   line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+  .preloader-tag {
+    right: var(--gutter);
+    bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+  }
+  .preloader-count {
+    bottom: calc(var(--gutter) + env(safe-area-inset-bottom) + 1.75rem);
+  }
 }

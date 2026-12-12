@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollTrigger, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap'
 import { useScrollTo } from '../lib/smooth'
 import { hero, practice, story } from '../content'
+import ContactButton from '../components/ContactButton'
 import Magnetic from '../components/Magnetic'
 import { ArrowIcon, PhoneIcon, RoseIcon, SparkleIcon } from '../components/Icons'
 import type { RoseScene } from '../three/RoseScene'
@@ -152,11 +153,6 @@ export default function HeroStory({ ready }: { ready: boolean }) {
     { scope: root, dependencies: [ready] },
   )
 
-  const goContact = (e: React.MouseEvent) => {
-    e.preventDefault()
-    scrollTo('#contact-form')
-  }
-
   const jumpTo = (i: number) => {
     const el = root.current
     if (!el) return
@@ -194,16 +190,6 @@ export default function HeroStory({ ready }: { ready: boolean }) {
               <em className="story-title-line">{hero.heading[1]}</em>
               <span className="story-title-line">{hero.heading[2]}</span>
             </h1>
-            <div className="story-cta story-intro-fade">
-              <a href="#contact-form" className="btn btn-primary" onClick={goContact}>
-                <span className="btn-label">Contact me</span>
-                <ArrowIcon size={14} />
-              </a>
-              <a href={practice.phoneHref} className="story-cta-phone" data-cursor="Call">
-                <PhoneIcon size={15} />
-                <span>{practice.phone}</span>
-              </a>
-            </div>
             <div className="story-scroll story-intro-fade" aria-hidden="true">
               <i />
               <span>Scroll</span>
@@ -238,10 +224,10 @@ export default function HeroStory({ ready }: { ready: boolean }) {
             <p className="beat-final-sub">{hero.sub}</p>
             <div className="beat-ctas">
               <Magnetic>
-                <a href="#contact-form" className="btn btn-primary" onClick={goContact}>
+                <ContactButton>
                   <span className="btn-label">Contact me</span>
                   <ArrowIcon size={14} />
-                </a>
+                </ContactButton>
               </Magnetic>
               <Magnetic>
                 <a href={practice.phoneHref} className="btn btn-ghost" data-cursor="Call">

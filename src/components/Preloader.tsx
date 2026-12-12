@@ -53,14 +53,14 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
                 <circle cx="60" cy="60" r="56" className="track" />
                 <motion.circle cx="60" cy="60" r="56" className="progress" style={{ pathLength: ring }} />
               </svg>
-              <motion.span
-                className="preloader-g"
+              <motion.img
+                className="preloader-logo"
+                src={`${import.meta.env.BASE_URL}images/logomark.svg`}
+                alt=""
                 initial={{ opacity: 0, scale: 0.8, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                 transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              >
-                G
-              </motion.span>
+              />
             </div>
             <motion.p
               className="preloader-name"
@@ -68,7 +68,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             >
-              {practice.name}, {practice.credential}
+              Under the Rose Therapy
             </motion.p>
             <MoonPhases className="preloader-phases" />
           </motion.div>

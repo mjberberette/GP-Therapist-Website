@@ -1,0 +1,18 @@
+.rose-line {
+  position: relative;
+  z-index: 1;
+  height: clamp(170px, 22vw, 300px);
+  margin-block: calc(clamp(5rem, 12vw, 11rem) * -0.55);
+  pointer-events: none;
+}
+.rose-line svg {
+  width: 100%;
+  height: 100%;
+}
+.rose-line-path {
+  fill: none;
+  stroke: var(--bone);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
