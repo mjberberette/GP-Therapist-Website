@@ -9,7 +9,7 @@ export default function Insurance() {
   useReveal(root)
 
   return (
-    <section ref={root} className="section insurance" aria-labelledby="insurance-title">
+    <section ref={root} id="insurance" className="section insurance" aria-labelledby="insurance-title">
       <div className="container insurance-grid">
         <header className="insurance-head">
           <p className="kicker" data-fade>

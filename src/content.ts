@@ -274,5 +274,5 @@ export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Fees', href: '#fees' },
-  { label: 'Location', href: '#locations' },
+  { label: 'Insurance', href: '#insurance' },
 ]
