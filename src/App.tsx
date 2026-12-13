@@ -8,6 +8,7 @@ import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import RoseLine from './components/RoseLine'
 import MobileDock from './components/MobileDock'
+import BackToTop from './components/BackToTop'
 import HeroStory from './sections/HeroStory'
 import Marquee from './sections/Marquee'
 import Badges from './sections/Badges'
@@ -84,6 +85,7 @@ function Site() {
       </main>
       <Footer />
       <MobileDock />
+      <BackToTop />
       <div className="vignette" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
     </>

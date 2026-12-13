@@ -84,7 +84,8 @@
   color: var(--bone-2);
 }
 .footer-small {
-  font-size: 0.85rem;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
   color: var(--bone-dim);
   margin-top: 0.5rem;
 }

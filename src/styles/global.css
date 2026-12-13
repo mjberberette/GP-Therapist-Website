@@ -21,6 +21,8 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --max: 1440px;
   --nav-h: 72px;
+  --copy-size: clamp(0.94rem, 0.9rem + 0.12vw, 1.02rem);
+  --copy-leading: 1.65;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 
@@ -228,6 +230,8 @@ p {
 .body-text {
   color: var(--bone-2);
   max-width: 62ch;
+  font-size: var(--copy-size);
+  line-height: var(--copy-leading);
 }
 
 .split-line-mask {

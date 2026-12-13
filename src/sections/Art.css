@@ -56,7 +56,6 @@
   gap: 1.75rem;
 }
 .art-body {
-  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
   color: var(--bone);
 }
 
