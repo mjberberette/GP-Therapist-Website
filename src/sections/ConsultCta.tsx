@@ -28,6 +28,9 @@ export default function ConsultCta() {
             <h2 id="consult-title" className="consult-title">
               {consultation}
             </h2>
+            <a href={practice.emailHref} className="consult-email link" data-cursor="Email">
+              {practice.email}
+            </a>
           </div>
           <div className="consult-actions">
             <Magnetic>

@@ -132,6 +132,33 @@
   min-height: 64px;
   padding-inline: 2.2rem;
 }
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  letter-spacing: 0.02em;
+  color: var(--bone-2);
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+.contact-email svg {
+  flex-shrink: 0;
+  color: var(--crimson-lit);
+}
+.contact-email span {
+  background: linear-gradient(var(--crimson-lit), var(--crimson-lit)) 0 100% / 0 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.5s var(--ease-out);
+}
+.contact-email:hover {
+  color: var(--bone);
+}
+.contact-email:hover span {
+  background-size: 100% 1px;
+}
 
 @media (max-width: 640px) {
   .contact-actions {

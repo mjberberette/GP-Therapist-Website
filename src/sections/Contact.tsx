@@ -5,7 +5,7 @@ import { about, practice } from '../content'
 import ContactButton from '../components/ContactButton'
 import Magnetic from '../components/Magnetic'
 import Petals from '../components/Petals'
-import { ArrowIcon, PhoneIcon, SparkleIcon } from '../components/Icons'
+import { ArrowIcon, MailIcon, PhoneIcon, SparkleIcon } from '../components/Icons'
 import './Contact.css'
 
 const splitAt = about.closing.lastIndexOf(',')
@@ -82,6 +82,11 @@ export default function Contact() {
             </ContactButton>
           </Magnetic>
         </div>
+
+        <a href={practice.emailHref} className="contact-email" data-fade data-cursor="Email">
+          <MailIcon size={16} />
+          <span>{practice.email}</span>
+        </a>
       </div>
     </section>
   )

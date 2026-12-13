@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { nav, practice } from '../content'
+import { nav, practice, simplePractice } from '../content'
 import { useLenis, useScrollTo } from '../lib/smooth'
 import ContactButton from './ContactButton'
-import { ArrowIcon, MoonPhases, PhoneIcon } from './Icons'
+import { ArrowIcon, MoonPhases, PhoneIcon, PortalIcon } from './Icons'
 import './Nav.css'
 
 const ease = [0.76, 0, 0.24, 1] as const
@@ -76,6 +76,10 @@ export default function Nav({ ready }: { ready: boolean }) {
           </nav>
 
           <div className="nav-actions">
+            <a href={simplePractice.portal} className="nav-phone nav-portal" target="_blank" rel="noopener" aria-label="Client Portal" title="Client Portal">
+              <PortalIcon size={15} />
+              <span>Client Portal</span>
+            </a>
             <a href={practice.phoneHref} className="nav-phone">
               <PhoneIcon size={15} />
               <span>{practice.phone}</span>
@@ -146,6 +150,10 @@ export default function Nav({ ready }: { ready: boolean }) {
                 <a href={practice.phoneHref} className="btn btn-ghost">
                   <PhoneIcon size={16} />
                   <span className="btn-label">{practice.phone}</span>
+                </a>
+                <a href={simplePractice.portal} className="btn btn-ghost" target="_blank" rel="noopener">
+                  <PortalIcon size={16} />
+                  <span className="btn-label">Client Portal</span>
                 </a>
               </div>
               <div className="menu-meta">

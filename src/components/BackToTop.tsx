@@ -17,7 +17,8 @@ export default function BackToTop() {
       const revealAt = anchor
         ? anchor.offsetTop + anchor.offsetHeight - window.innerHeight * 0.15
         : window.innerHeight * 1.4
-      setShow(window.scrollY > revealAt)
+      const atEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 160
+      setShow(window.scrollY > revealAt && !atEnd)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })

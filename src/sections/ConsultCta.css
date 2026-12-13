@@ -56,6 +56,13 @@
   line-height: 1.15;
   text-wrap: balance;
 }
+.consult-email {
+  justify-self: start;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--bone-2);
+  overflow-wrap: anywhere;
+}
 .consult-actions {
   display: flex;
   flex-wrap: wrap;
@@ -99,6 +106,10 @@
   }
   .consult-title {
     margin-inline: auto;
+  }
+  .consult-email {
+    justify-self: center;
+    font-size: 0.88rem;
   }
   .consult-actions {
     grid-column: 1;

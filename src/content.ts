@@ -5,9 +5,11 @@ export const practice = {
   title: 'Licensed Clinical Social Worker',
   pronouns: 'she, her',
   business: 'Under the Rose Therapy',
-  tagline: 'Online therapy for Florida residents',
+  tagline: 'Telehealth-only therapy for Florida residents',
   phone: '727.472.8637',
   phoneHref: 'tel:7274728637',
+  email: 'genevieve@undertherosetherapy.net',
+  emailHref: 'mailto:genevieve@undertherosetherapy.net',
   privacyNotice: '/notice-of-privacy-practices.pdf',
   noSurprises: 'https://www.cms.gov/nosurprises',
   city: 'Saint Petersburg, FL 33709',
@@ -16,6 +18,7 @@ export const practice = {
 export const simplePractice = {
   script: 'https://widget-cdn.simplepractice.com/assets/integration-1.0.js',
   href: 'https://genevieve-may.clientsecure.me',
+  portal: 'https://genevieve-may.clientsecure.me/sign-in',
   scopeId: 'fb2f974a-8b20-48b7-9f7a-9edc28092f6d',
   scopeUri: 'genevieve-may',
   applicationId: '7c72cb9f9a9b913654bb89d6c7b4e71a77911b30192051da35384b4d0c6d505b',
@@ -23,7 +26,7 @@ export const simplePractice = {
 
 export const hero = {
   heading: ['Therapy', 'without', 'judgement'],
-  sub: 'Providing online mental health counseling services to Florida residents ages 18+',
+  sub: 'Mental health counseling for Florida residents ages 18+, held entirely online',
 }
 
 export const story = {
@@ -36,7 +39,7 @@ export const story = {
 }
 
 export const badges = [
-  { top: 'Offers Telehealth', bottom: 'Appointments', icon: 'telehealth' },
+  { top: 'Strictly', bottom: 'Telehealth Only', icon: 'telehealth' },
   { top: 'Accepts', bottom: 'Online Payments', icon: 'payments' },
   { top: 'Accepts', bottom: 'Insurance', icon: 'insurance' },
   { top: 'Accepting New', bottom: 'Clients', icon: 'door' },
@@ -137,9 +140,16 @@ export const services = {
       items: ['Life Transitions', 'Divorce', 'Abortion & Miscarriages', 'Chronic Illness'],
     },
     {
-      title: 'Service & Burnout',
+      title: 'Public Service & Burnout',
       icon: 'key',
-      items: ['Military/Veteran’s Issues', 'Burnout', 'Compassion Fatigue'],
+      items: [
+        'Military/Veteran’s Issues',
+        'Disabled Veterans',
+        'Medical/Frontline Workers',
+        'Therapists/Mental Health Professionals',
+        'Burnout',
+        'Compassion Fatigue',
+      ],
     },
   ],
 } as const
@@ -245,7 +255,8 @@ export const credentials = [
 ]
 
 export const location = {
-  heading: 'Online appointments only',
+  heading: 'Telehealth appointments only',
+  note: 'Every session is held online by telehealth. I do not offer in-person appointments.',
   label: 'Billing/Mailing Address',
   address: 'Saint Petersburg, FL 33709',
 }

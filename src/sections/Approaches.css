@@ -91,11 +91,13 @@
 }
 .approach-inner {
   position: relative;
-  height: clamp(340px, 52vh, 460px);
+  height: 100%;
+  min-height: clamp(340px, 52vh, 460px);
   display: grid;
   grid-template-rows: auto 1fr auto;
   justify-items: center;
   align-items: center;
+  row-gap: 1rem;
   padding: 2rem 1.5rem;
   text-align: center;
   border: 1px solid var(--line-strong);
@@ -137,10 +139,10 @@
   grid-area: 1 / 1;
 }
 .approach-desc {
-  max-width: 28ch;
-  font-size: var(--copy-size);
+  max-width: 30ch;
+  font-size: 0.9rem;
   font-weight: 400;
-  line-height: var(--copy-leading);
+  line-height: 1.55;
   color: var(--bone-2);
   opacity: 0;
   transform: translateY(12px);
@@ -197,6 +199,26 @@
   border-width: 0 1px 1px 0;
 }
 
+@media (min-width: 900px) and (max-height: 820px) {
+  .approaches-pin {
+    gap: 1.5rem;
+    padding-block: calc(var(--nav-h) + 1rem) 1.5rem;
+  }
+  .approach {
+    width: clamp(280px, 26vw, 340px);
+  }
+  .approach-inner {
+    padding-block: 1.5rem;
+  }
+  .approach-numeral {
+    margin-top: 1.75rem;
+  }
+  .approach-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}
+
 @media (max-width: 899px) {
   .approaches-pin {
     min-height: 0;
@@ -219,7 +241,7 @@
     scroll-snap-align: start;
   }
   .approach-inner {
-    height: 430px;
+    min-height: 430px;
   }
   .approach-numeral {
     margin-top: 1.75rem;

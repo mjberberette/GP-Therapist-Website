@@ -53,8 +53,11 @@ export default function Location() {
             Location
           </p>
           <h2 id="location-title" className="h2" data-split>
-            Online appointments <em>only</em>
+            Telehealth appointments <em>only</em>
           </h2>
+          <p className="loc-note" data-fade>
+            {location.note}
+          </p>
           <div className="loc-details" data-fade>
             <span className="loc-icon" data-draw>
               <TelehealthIcon size={40} />

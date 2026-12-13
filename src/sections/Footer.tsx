@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion, PLAY_ONCE } from '../lib/gsap'
-import { legal, nav, practice } from '../content'
+import { legal, nav, practice, simplePractice } from '../content'
 import { useScrollTo } from '../lib/smooth'
 import ContactButton from '../components/ContactButton'
 import { MoonPhases } from '../components/Icons'
@@ -54,8 +54,13 @@ export default function Footer() {
               </p>
               <p className="footer-brand-name">Under The Rose Therapy</p>
               <p className="footer-tag">{practice.tagline}</p>
+            </div>
+            <div className="footer-contact">
               <a href={practice.phoneHref} className="footer-phone link">
                 {practice.phone}
+              </a>
+              <a href={practice.emailHref} className="footer-email link">
+                {practice.email}
               </a>
             </div>
           </div>
@@ -80,6 +85,9 @@ export default function Footer() {
 
           <div className="footer-col">
             <p className="footer-head">Clients</p>
+            <a href={simplePractice.portal} className="footer-link" target="_blank" rel="noopener">
+              Client Portal
+            </a>
             <a href={practice.privacyNotice} className="footer-link" target="_blank" rel="noopener">
               Notice of Privacy Practices
             </a>
