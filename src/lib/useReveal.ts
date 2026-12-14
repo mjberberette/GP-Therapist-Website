@@ -58,14 +58,19 @@ export function useReveal(scope: RefObject<HTMLElement | null>) {
       })
 
       root.querySelectorAll<HTMLElement>('[data-stagger]').forEach((el) => {
-        gsap.from(el.children, {
-          y: 30,
-          autoAlpha: 0,
-          duration: 0.9,
-          stagger: Number(el.dataset.stagger || 0.06),
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: PLAY_ONCE },
-        })
+        gsap.fromTo(
+          el.children,
+          { y: 30, autoAlpha: 0 },
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            stagger: Number(el.dataset.stagger || 0.06),
+            ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: PLAY_ONCE },
+          },
+        )
       })
 
       root.querySelectorAll<HTMLElement>('[data-draw]').forEach((el) => {

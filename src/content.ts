@@ -265,6 +265,9 @@ export const consultation = 'Call or Email me for a free 15\u00a0minute consulta
 
 export const legal = {
   goodFaith: 'You have the right to receive a Good Faith Estimate of what your services may cost.',
+  goodFaithNotice:
+    'Under the No Surprises Act, you have the right to receive a “Good Faith Estimate” estimating how much your mental health care will cost. If you are uninsured or choosing not to use insurance (self-pay), I will provide a written estimate of expected charges before your scheduled service and/or upon request.',
+  goodFaithMore: 'For more information about estimates and the bill dispute process, visit',
   emergency:
     'The client portal is not to be used for emergency situations. If you or others are in immediate danger or experiencing a medical emergency, call 911 immediately.',
 }
